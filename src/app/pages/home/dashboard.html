@@ -1,0 +1,67 @@
+<section class="space-y-8">
+  <div class="rounded-3xl bg-slate-900 p-8 shadow-lg shadow-slate-950/20">
+    <p class="text-sm uppercase tracking-[0.24em] text-slate-400">Inventory Manager</p>
+    <h1 class="mt-2 text-4xl font-semibold text-slate-100">Manage items with the RESTful API</h1>
+    <p class="mt-4 max-w-2xl text-slate-300">
+      Use the dashboard to review catalog totals, browse inventory objects, and open the form to add
+      or edit items.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        routerLink="/objects"
+        class="rounded-full bg-sky-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-400"
+        >View objects</a
+      >
+      <a
+        routerLink="/objects/new"
+        class="rounded-full bg-slate-800 px-4 py-3 text-sm font-semibold text-slate-100 transition hover:bg-slate-700"
+        >Create object</a
+      >
+      <a
+        routerLink="/account"
+        class="rounded-full bg-slate-800 px-4 py-3 text-sm font-semibold text-slate-100 transition hover:bg-slate-700"
+        >Account</a
+      >
+    </div>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-3">
+    <div class="rounded-3xl bg-slate-950/90 p-6">
+      <h2 class="text-xl font-semibold text-slate-100">Quick stats</h2>
+      <p class="mt-2 text-sm text-slate-400">Total objects in the current API catalog.</p>
+      <div class="mt-6 rounded-3xl bg-slate-900 p-6 text-center">
+        <p class="text-6xl font-semibold text-slate-100">{{ totalObjects }}</p>
+        <p class="mt-2 text-sm text-slate-400">Inventory objects loaded</p>
+      </div>
+    </div>
+
+    <div class="rounded-3xl bg-slate-950/90 p-6">
+      <h2 class="text-xl font-semibold text-slate-100">Data source</h2>
+      <p class="mt-2 text-sm text-slate-400">
+        The app uses the public API at https://api.restful-api.dev/objects for real CRUD operations.
+      </p>
+      <div
+        *ngIf="loading"
+        class="mt-4 rounded-2xl border border-slate-800 bg-slate-900 p-4 text-slate-200"
+      >
+        Loading catalog details…
+      </div>
+      <div
+        *ngIf="error"
+        class="mt-4 rounded-2xl border border-rose-500 bg-rose-950/20 p-4 text-rose-200"
+      >
+        {{ error }}
+      </div>
+    </div>
+
+    <div class="rounded-3xl bg-slate-950/90 p-6">
+      <h2 class="text-xl font-semibold text-slate-100">What you can do</h2>
+      <ul class="mt-4 space-y-3 text-sm text-slate-300">
+        <li>• Browse inventory items</li>
+        <li>• View details for a single object</li>
+        <li>• Create or edit items with validation</li>
+        <li>• Delete items from the inventory</li>
+      </ul>
+    </div>
+  </div>
+</section>

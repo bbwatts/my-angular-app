@@ -1,25 +1,57 @@
+<div class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+  <header class="border-b border-slate-800 bg-slate-950/95 px-6 py-4 shadow-sm shadow-slate-950/10">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 text-sm text-slate-200">
+      <div class="flex items-center gap-3">
+        <span class="text-lg font-semibold text-white">Inventory Manager</span>
+        <span
+          class="rounded-full bg-slate-800 px-3 py-1 text-xs uppercase tracking-[0.2em] text-slate-400"
+          >Angular</span
+        >
+      </div>
+      <nav class="flex flex-wrap items-center gap-3">
+        <a
+          routerLink="/"
+          class="rounded-full px-3 py-2 text-slate-200 transition hover:bg-slate-800"
+          >Dashboard</a
+        >
+        <a
+          routerLink="/objects"
+          class="rounded-full px-3 py-2 text-slate-200 transition hover:bg-slate-800"
+          >Objects</a
+        >
+        <a
+          routerLink="/objects/new"
+          class="rounded-full px-3 py-2 text-slate-200 transition hover:bg-slate-800"
+          >Create</a
+        >
+        <a
+          routerLink="/account"
+          class="rounded-full px-3 py-2 text-slate-200 transition hover:bg-slate-800"
+          >Account</a
+        >
+        <a
+          routerLink="/login"
+          class="rounded-full border border-slate-700 px-3 py-2 text-slate-200 transition hover:bg-slate-800"
+          >Login</a
+        >
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <nav>
-    <a routerLink="/">Home</a>
-    <a routerLink="/about">About</a>
-    <a routerLink="/login">Login</a>
-    <a routerLink="/admin">Admin</a>
-  </nav>
-</header>
+  <main class="flex-1 mx-auto max-w-6xl px-6 py-8">
+    <router-outlet></router-outlet>
+  </main>
 
-
-<main class="main">
-  <div class="content">
-    <router-outlet />
-  </div>
-</main>
-
-<footer>
-  <nav>
-    <a routerLink="/">Home</a>
-    <a routerLink="/about">About</a>
-    <a routerLink="/admin">Admin</a>
-  </nav>
-  <p>&copy; 2026 My App. All rights reserved.</p>
-</footer>
+  <footer class="border-t border-slate-800 bg-slate-950/95 px-6 py-6 text-slate-400">
+    <div
+      class="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© 2026 Inventory Manager. Built with Angular and Tailwind CSS.</p>
+      <nav class="flex flex-wrap gap-3">
+        <a routerLink="/" class="text-sm transition hover:text-slate-200">Home</a>
+        <a routerLink="/objects" class="text-sm transition hover:text-slate-200">Objects</a>
+        <a routerLink="/login" class="text-sm transition hover:text-slate-200">Login</a>
+      </nav>
+    </div>
+  </footer>
+</div>

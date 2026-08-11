@@ -1,0 +1,134 @@
+<section class="space-y-6">
+  <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-[0.24em] text-slate-400">
+        {{ isEdit ? 'Edit' : 'Create' }} object
+      </p>
+      <h1 class="text-3xl font-semibold">
+        {{ isEdit ? 'Update inventory item' : 'Add a new item' }}
+      </h1>
+    </div>
+    <a
+      routerLink="/objects"
+      class="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-100 transition hover:bg-slate-800"
+      >Back to list</a
+    >
+  </div>
+
+  <div class="rounded-3xl bg-slate-900 p-6 shadow-lg shadow-slate-950/20">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-6">
+      <div
+        *ngIf="error"
+        class="rounded-2xl border border-rose-500 bg-rose-950/20 p-4 text-rose-200"
+      >
+        {{ error }}
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-200" for="name">Name</label>
+          <input
+            id="name"
+            formControlName="name"
+            class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-500"
+            placeholder="Inventory item name"
+          />
+          <p
+            *ngIf="control['name'].invalid && (control['name'].touched || control['name'].dirty)"
+            class="mt-2 text-sm text-rose-300"
+          >
+            <span *ngIf="control['name'].errors?.['required']">Name is required.</span>
+            <span *ngIf="control['name'].errors?.['minlength']"
+              >Name must be at least 3 characters.</span
+            >
+          </p>
+        </div>
+
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-200" for="color">Color</label>
+          <input
+            id="color"
+            formControlName="color"
+            class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-500"
+            placeholder="Item color"
+          />
+          <p
+            *ngIf="control['color'].invalid && (control['color'].touched || control['color'].dirty)"
+            class="mt-2 text-sm text-rose-300"
+          >
+            <span *ngIf="control['color'].errors?.['required']">Color is required.</span>
+            <span *ngIf="control['color'].errors?.['minlength']">Use a longer color name.</span>
+          </p>
+        </div>
+
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-200" for="price">Price</label>
+          <input
+            id="price"
+            type="number"
+            formControlName="price"
+            class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-500"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+          />
+          <p
+            *ngIf="control['price'].invalid && (control['price'].touched || control['price'].dirty)"
+            class="mt-2 text-sm text-rose-300"
+          >
+            <span *ngIf="control['price'].errors?.['required']">Price is required.</span>
+            <span *ngIf="control['price'].errors?.['min']">Price must be greater than zero.</span>
+          </p>
+        </div>
+
+        <div>
+          <label class="mb-2 block text-sm font-medium text-slate-200" for="quantity"
+            >Quantity</label
+          >
+          <input
+            id="quantity"
+            type="number"
+            formControlName="quantity"
+            class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-500"
+            placeholder="0"
+            min="0"
+          />
+          <p
+            *ngIf="
+              control['quantity'].invalid &&
+              (control['quantity'].touched || control['quantity'].dirty)
+            "
+            class="mt-2 text-sm text-rose-300"
+          >
+            <span *ngIf="control['quantity'].errors?.['required']">Quantity is required.</span>
+            <span *ngIf="control['quantity'].errors?.['min']">Quantity cannot be negative.</span>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <label class="mb-2 block text-sm font-medium text-slate-200" for="description"
+          >Description</label
+        >
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="4"
+          class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-500"
+          placeholder="Optional description"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="text-sm text-slate-400">All fields are validated before submission.</div>
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-700"
+          [disabled]="form.invalid || loading"
+        >
+          {{ isEdit ? 'Save changes' : 'Create item' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+<section
+  class="mx-auto max-w-2xl space-y-6 rounded-3xl bg-slate-900 p-8 shadow-lg shadow-slate-950/20"
+>
+  <div>
+    <p class="text-sm uppercase tracking-[0.24em] text-slate-400">Account access</p>
+    <h1 class="mt-2 text-3xl font-semibold text-slate-100">Sign in to Inventory Manager</h1>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5">
+    <div>
+      <label for="name" class="mb-2 block text-sm font-medium text-slate-200">Name</label>
+      <input
+        id="name"
+        formControlName="name"
+        class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-500"
+        placeholder="Your name"
+      />
+      <p
+        *ngIf="
+          form.controls['name'].invalid &&
+          (form.controls['name'].touched || form.controls['name'].dirty)
+        "
+        class="mt-2 text-sm text-rose-300"
+      >
+        <span *ngIf="form.controls['name'].errors?.['required']">Name is required.</span>
+        <span *ngIf="form.controls['name'].errors?.['minlength']"
+          >Name must contain at least 3 characters.</span
+        >
+      </p>
+    </div>
+
+    <div>
+      <label for="email" class="mb-2 block text-sm font-medium text-slate-200">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        class="w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-500"
+        placeholder="you@example.com"
+      />
+      <p
+        *ngIf="
+          form.controls['email'].invalid &&
+          (form.controls['email'].touched || form.controls['email'].dirty)
+        "
+        class="mt-2 text-sm text-rose-300"
+      >
+        <span *ngIf="form.controls['email'].errors?.['required']">Email is required.</span>
+        <span *ngIf="form.controls['email'].errors?.['email']">Enter a valid email address.</span>
+      </p>
+    </div>
+
+    <div *ngIf="error" class="rounded-2xl border border-rose-500 bg-rose-950/20 p-4 text-rose-200">
+      {{ error }}
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="form.invalid || loading"
+      class="inline-flex w-full items-center justify-center rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-slate-700"
+    >
+      {{ loading ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+</section>
